@@ -5,546 +5,94 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>手机壁纸制作工坊 · Phone Wallpaper Studio</title>
   <style>
-    :root {
-      --bg-app: #0d0f14;
-      --bg-panel: #151821;
-      --bg-card: #1c202c;
-      --bg-card-hover: #242938;
-      --border: #2a3040;
-      --text-main: #f1f5f9;
-      --text-sub: #94a3b8;
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --success: #10b981;
-      --radius: 12px;
-    }
-
+    :root { --bg-app: #0d0f14; --bg-panel: #151821; --bg-card: #1c202c; --bg-card-hover: #242938; --border: #2a3040; --text-main: #f1f5f9; --text-sub: #94a3b8; --accent: #6366f1; --accent-soft: rgba(99, 102, 241, 0.16); --radius: 12px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-app);
-      color: var(--text-main);
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      height: 58px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-    }
-
-    .brand span.badge {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: var(--accent-soft);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.3);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    select, input[type="text"], input[type="number"], textarea {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
-      outline: none;
-      font-family: inherit;
-      transition: border-color 0.15s;
-    }
-
-    select:focus, input[type="text"]:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background: var(--bg-app); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+    .topbar { height: 58px; background: var(--bg-panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 12px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b); display: grid; place-items: center; font-size: 17px; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35); }
+    .brand span.badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    select, input[type="text"], input[type="number"], textarea { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; outline: none; font-family: inherit; }
+    select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
     .btn:hover { background: var(--bg-card-hover); border-color: #3b4358; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      border-color: transparent;
-      color: #fff;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-toggle.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #c7d2fe;
-    }
-
-    .workspace {
-      flex: 1;
-      display: flex;
-      overflow: hidden;
-    }
-
-    .nav-rail {
-      width: 82px;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px 6px;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .nav-item {
-      width: 68px;
-      padding: 10px 4px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-sub);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      font-size: 11px;
-      transition: all 0.15s;
-    }
-
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); border-color: transparent; color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); }
+    .btn-toggle.active { background: var(--accent-soft); border-color: var(--accent); color: #c7d2fe; }
+    .workspace { flex: 1; display: flex; overflow: hidden; }
+    .nav-rail { width: 82px; background: var(--bg-panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 12px 6px; gap: 8px; flex-shrink: 0; }
+    .nav-item { width: 68px; padding: 10px 4px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text-sub); display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; font-size: 11px; transition: all 0.15s; }
     .nav-item .icon { font-size: 20px; line-height: 1; }
     .nav-item:hover { background: var(--bg-card); color: var(--text-main); }
-    .nav-item.active {
-      background: var(--accent-soft);
-      border-color: rgba(99, 102, 241, 0.45);
-      color: #c7d2fe;
-      font-weight: 600;
-    }
-
-    .controls {
-      width: 340px;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      overflow-y: auto;
-      padding: 16px;
-      flex-shrink: 0;
-    }
-
+    .nav-item.active { background: var(--accent-soft); border-color: rgba(99, 102, 241, 0.45); color: #c7d2fe; font-weight: 600; }
+    .controls { width: 350px; background: var(--bg-panel); border-right: 1px solid var(--border); overflow-y: auto; padding: 16px; flex-shrink: 0; }
     .controls::-webkit-scrollbar { width: 6px; }
     .controls::-webkit-scrollbar-thumb { background: #2c3347; border-radius: 99px; }
-
     .panel-section { display: none; flex-direction: column; gap: 16px; }
     .panel-section.active { display: flex; }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .section-desc {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: -10px;
-      line-height: 1.5;
-    }
-
-    .control-group {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .group-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .group-label span.val {
-      font-weight: 400;
-      color: #94a3b8;
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .preset-chip {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #141720;
-      color: var(--text-main);
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.15s;
-      text-align: left;
-    }
-
-    .preset-chip:hover { border-color: var(--accent); background: #1c2233; }
-    .preset-chip.active { border-color: var(--accent); background: var(--accent-soft); }
-
-    .preset-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .color-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .color-pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: #12151e;
-      padding: 4px 8px 4px 4px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      font-size: 11px;
-    }
-
-    .color-pill input[type="color"] {
-      width: 22px;
-      height: 22px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      border-radius: 50%;
-      overflow: hidden;
-    }
-
-    .pill-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pill-tab {
-      padding: 5px 10px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #131620;
-      color: var(--text-sub);
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
+    .section-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+    .section-desc { font-size: 12px; color: var(--text-sub); margin-top: -10px; line-height: 1.5; }
+    .control-group { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .group-label { font-size: 12px; font-weight: 600; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
+    .group-label span.val { font-weight: 400; color: #94a3b8; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .preset-chip { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #141720; color: var(--text-main); font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left; }
+    .preset-chip:hover, .preset-chip.active { border-color: var(--accent); background: var(--accent-soft); }
+    .preset-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+    .color-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .color-pill { display: flex; align-items: center; gap: 5px; background: #12151e; padding: 4px 8px 4px 4px; border-radius: 99px; border: 1px solid var(--border); font-size: 11px; }
+    .color-pill input[type="color"] { width: 22px; height: 22px; border: none; background: none; cursor: pointer; border-radius: 50%; }
+    .pill-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-tab { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: #131620; color: var(--text-sub); font-size: 12px; cursor: pointer; }
     .pill-tab:hover { color: var(--text-main); border-color: #475569; }
-    .pill-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 500;
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      max-height: 280px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
+    .pill-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 2px; }
     .theme-grid::-webkit-scrollbar { width: 5px; }
     .theme-grid::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
-
-    .theme-card {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #131620;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: all 0.15s;
-      text-align: left;
-    }
-
-    .theme-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .theme-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35);
-    }
-
-    .theme-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .theme-card-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
+    .theme-card { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #131620; cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .theme-card:hover { border-color: var(--accent); }
+    .theme-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .theme-card-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-main); }
+    .theme-card-sub { font-size: 11px; color: var(--text-sub); }
+    .checkbox-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; cursor: pointer; }
     .checkbox-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
-
-    .upload-box {
-      border: 1.5px dashed #475569;
-      border-radius: 10px;
-      padding: 18px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
-      background: #131620;
-    }
-
+    .upload-box { border: 1.5px dashed #475569; border-radius: 10px; padding: 14px 12px; text-align: center; cursor: pointer; background: #131620; }
     .upload-box:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.08); }
     .upload-box .u-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
     .upload-box .u-sub { font-size: 11px; color: var(--text-sub); }
-
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 30%, #191e2e 0%, #0d0f14 75%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .phone-frame {
-      position: relative;
-      padding: 10px;
-      border-radius: 38px;
-      background: linear-gradient(145deg, #2d3345, #141720);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .phone-screen {
-      position: relative;
-      border-radius: 30px;
-      overflow: hidden;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #previewCanvas {
-      display: block;
-      max-height: calc(100vh - 150px);
-      max-width: calc(100vw - 480px);
-      width: auto;
-      height: auto;
-      cursor: default;
-    }
-
+    .search-row { display: flex; gap: 6px; }
+    .search-row input { flex: 1; min-width: 0; }
+    .photo-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 210px; overflow-y: auto; padding-right: 2px; }
+    .photo-results::-webkit-scrollbar { width: 5px; }
+    .photo-results::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    .photo-thumb { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 7px; border: 1.5px solid var(--border); cursor: pointer; background: #0f172a; transition: all 0.15s; }
+    .photo-thumb:hover { border-color: var(--accent); transform: scale(1.03); }
+    .photo-thumb.active { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35); }
+    .search-status { font-size: 11px; color: var(--text-sub); text-align: center; padding: 4px 0; }
+    .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 30%, #191e2e 0%, #0d0f14 75%); overflow: hidden; }
+    .phone-frame { position: relative; padding: 10px; border-radius: 38px; background: linear-gradient(145deg, #2d3345, #141720); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .phone-screen { position: relative; border-radius: 30px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; }
+    #previewCanvas { display: block; max-height: calc(100vh - 150px); max-width: calc(100vw - 480px); width: auto; height: auto; }
     #previewCanvas.draggable { cursor: grab; }
-    #previewCanvas.draggable:active { cursor: grabbing; }
-
-    .lockscreen-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px 18px 18px;
-      color: #fff;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
-    }
-
+    .lockscreen-overlay { position: absolute; inset: 0; pointer-events: none; display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 18px 18px; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38); }
     .lockscreen-overlay.show { display: flex; }
-
-    .ls-notch {
-      width: 78px;
-      height: 20px;
-      background: #000;
-      border-radius: 99px;
-      margin-bottom: 12px;
-    }
-
-    .ls-top {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .ls-date { font-size: 13px; font-weight: 500; opacity: 0.92; letter-spacing: 0.5px; }
+    .ls-notch { width: 78px; height: 20px; background: #000; border-radius: 99px; margin-bottom: 12px; }
+    .ls-top { display: flex; flex-direction: column; align-items: center; }
+    .ls-date { font-size: 13px; font-weight: 500; opacity: 0.92; }
     .ls-time { font-size: 56px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; margin-top: 2px; }
-
-    .ls-bottom {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .ls-icons {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 18px;
-    }
-
-    .ls-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(8px);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-    }
-
-    .ls-bar {
-      width: 105px;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .stage-tip {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #10b981;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.35);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all 0.25s;
-      z-index: 999;
-    }
-
+    .ls-bottom { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .ls-icons { width: 100%; display: flex; justify-content: space-between; padding: 0 18px; }
+    .ls-circle { width: 34px; height: 34px; border-radius: 50%; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); display: grid; place-items: center; font-size: 14px; }
+    .ls-bar { width: 105px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.85); }
+    .stage-tip { margin-top: 12px; font-size: 12px; color: var(--text-sub); display: flex; align-items: center; gap: 12px; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #10b981; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s; z-index: 999; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
     @media (max-width: 900px) {
       body { height: auto; overflow: auto; }
       .workspace { flex-direction: column; overflow: visible; }
-      .nav-rail {
-        width: 100%;
-        flex-direction: row;
-        justify-content: space-around;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 8px;
-      }
-      .controls { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: none; }
+      .nav-rail { width: 100%; flex-direction: row; justify-content: space-around; border-right: none; border-bottom: 1px solid var(--border); padding: 8px; }
+      .controls { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
       .stage { min-height: 520px; }
       #previewCanvas { max-width: 82vw; max-height: 62vh; }
     }
@@ -565,7 +113,7 @@
         <option value="1440x3200">安卓 2K 超清 (1440×3200)</option>
         <option value="1080x1920">经典 9:16 (1080×1920)</option>
       </select>
-      <button class="btn btn-toggle active" id="lockscreenBtn" title="模拟手机锁屏时间位置">🔒 锁屏预览</button>
+      <button class="btn btn-toggle active" id="lockscreenBtn">🔒 锁屏预览</button>
       <button class="btn" id="randomBtn">🎲 随机灵感</button>
       <button class="btn btn-primary" id="exportBtn">⬇️ 导出高清 PNG</button>
     </div>
@@ -577,38 +125,31 @@
       <button class="nav-item" data-mode="themes"><span class="icon">✨</span><span>主题模板</span></button>
       <button class="nav-item" data-mode="geometry"><span class="icon">🏔️</span><span>几何山脉</span></button>
       <button class="nav-item" data-mode="text"><span class="icon">📅</span><span>语录日历</span></button>
-      <button class="nav-item" data-mode="photo"><span class="icon">📷</span><span>照片精修</span></button>
+      <button class="nav-item" data-mode="photo"><span class="icon">📷</span><span>实景精修</span></button>
     </nav>
 
     <aside class="controls">
       <section class="panel-section active" id="panel-mesh">
         <div class="section-title">流体网格渐变 <span style="font-size:12px;color:#94a3b8">Meshy 风格</span></div>
         <p class="section-desc">提示：可直接在右侧手机画面上拖动光球位置，实时调整弥散光构图。</p>
-        <div class="control-group">
-          <div class="group-label">精选高级配色预设</div>
-          <div class="preset-grid" id="meshPresets"></div>
-        </div>
-        <div class="control-group">
-          <div class="group-label">自定义底色与光球颜色</div>
-          <div class="color-row" id="meshColorInputs"></div>
-        </div>
+        <div class="control-group"><div class="group-label">精选高级配色预设</div><div class="preset-grid" id="meshPresets"></div></div>
+        <div class="control-group"><div class="group-label">自定义底色与光球颜色</div><div class="color-row" id="meshColorInputs"></div></div>
         <div class="control-group">
           <div class="group-label">柔和度 / 扩散半径 <span class="val" id="meshRadiusVal">62%</span></div>
           <input type="range" id="meshRadius" min="25" max="95" value="62" />
           <div class="group-label">胶片颗粒噪点 <span class="val" id="meshNoiseVal">18</span></div>
           <input type="range" id="meshNoise" min="0" max="60" value="18" />
-          <label class="checkbox-row">
-            <span>显示光球拖拽锚点（导出时自动隐藏）</span>
-            <input type="checkbox" id="meshShowHandles" checked />
-          </label>
+          <label class="checkbox-row"><span>显示光球拖拽锚点（导出时自动隐藏）</span><input type="checkbox" id="meshShowHandles" checked /></label>
         </div>
       </section>
 
       <section class="panel-section" id="panel-themes">
         <div class="section-title">主题创意模板库</div>
-        <p class="section-desc">覆盖职场自律、十二生肖、萌宠动物、传统节日与极简留白，文案配色均可改。</p>
+        <p class="section-desc">覆盖城市景点、热门职业、职场自律、十二生肖、萌宠动物、节日与简洁风，文案配色均可改。</p>
         <div class="pill-tabs" id="themeCatTabs">
           <button class="pill-tab active" data-cat="all">全部</button>
+          <button class="pill-tab" data-cat="city">城市景点</button>
+          <button class="pill-tab" data-cat="career">职业</button>
           <button class="pill-tab" data-cat="work">职场</button>
           <button class="pill-tab" data-cat="zodiac">十二生肖</button>
           <button class="pill-tab" data-cat="animal">动物</button>
@@ -621,7 +162,7 @@
           <input type="text" id="themeTitle" placeholder="主标题，如：龙腾万里 / 保持专注" />
           <input type="text" id="themeSub" placeholder="副标题，如：2026 · 岁岁平安" />
           <div class="group-label">朱红印章文字（2~4字）</div>
-          <input type="text" id="themeSeal" placeholder="如：大吉 / 自律 / 平安" maxlength="4" />
+          <input type="text" id="themeSeal" placeholder="如：大吉 / 自律 / 北京" maxlength="4" />
           <div class="color-row">
             <label class="color-pill"><input type="color" id="themeBg1" value="#8b1e24" />主背景</label>
             <label class="color-pill"><input type="color" id="themeBg2" value="#4a0d12" />渐变底</label>
@@ -644,10 +185,7 @@
             <button class="pill-tab" data-geo="rings">极光星环</button>
           </div>
         </div>
-        <div class="control-group">
-          <div class="group-label">配色方案</div>
-          <div class="preset-grid" id="geoPresets"></div>
-        </div>
+        <div class="control-group"><div class="group-label">配色方案</div><div class="preset-grid" id="geoPresets"></div></div>
         <div class="control-group">
           <div class="group-label">图形复杂度 / 层数 <span class="val" id="geoLayersVal">6</span></div>
           <input type="range" id="geoLayers" min="3" max="12" value="6" />
@@ -660,10 +198,7 @@
       <section class="panel-section" id="panel-text">
         <div class="section-title">文字语录 / 锁屏日历</div>
         <p class="section-desc">自动避开顶部锁屏时间区，支持横排极简、古风竖排与精准当月日历。</p>
-        <div class="control-group">
-          <div class="group-label">快捷灵感语录</div>
-          <div class="pill-tabs" id="quoteChips"></div>
-        </div>
+        <div class="control-group"><div class="group-label">快捷灵感语录</div><div class="pill-tabs" id="quoteChips"></div></div>
         <div class="control-group">
           <div class="group-label">主文案（支持回车换行）</div>
           <textarea id="textMain" rows="3">保持热爱
@@ -691,11 +226,21 @@
       </section>
 
       <section class="panel-section" id="panel-photo">
-        <div class="section-title">照片精修 / 拍立得留白</div>
-        <p class="section-desc">照片仅在您本机浏览器中处理，绝不上传服务器，隐私 100% 安全。</p>
+        <div class="section-title">照片精修 / 实景壁纸</div>
+        <p class="section-desc">支持在线免费搜索全球城市景点高清实景图，或拖入本地照片美化（隐私不上传）。</p>
+        <div class="control-group">
+          <div class="group-label">🌍 在线免费搜高清实景图（免 Key）</div>
+          <div class="pill-tabs" id="scenicQuickTabs"></div>
+          <div class="search-row">
+            <input type="text" id="scenicSearchInput" placeholder="输入任意景点/城市/动物/风景..." />
+            <button class="btn" id="scenicSearchBtn">🔍 搜索</button>
+          </div>
+          <div id="scenicStatus" class="search-status">点击上方热门景点或输入关键词，实时获取海量免费实景图</div>
+          <div class="photo-results" id="scenicResults"></div>
+        </div>
         <div class="upload-box" id="photoUploadBox">
-          <div class="u-title">📁 点击选择本地照片（或拖拽到此处）</div>
-          <div class="u-sub">支持 JPG / PNG / WebP，未选图时展示示例风景图</div>
+          <div class="u-title">📁 或点击选择本地照片（支持拖拽）</div>
+          <div class="u-sub">支持 JPG / PNG / WebP，纯本地浏览器处理</div>
           <input type="file" id="photoInput" accept="image/*" style="display:none" />
         </div>
         <div class="control-group">
@@ -731,29 +276,14 @@
         <div class="phone-screen">
           <canvas id="previewCanvas" width="1080" height="2400"></canvas>
           <div class="lockscreen-overlay show" id="lockscreenOverlay">
-            <div class="ls-top">
-              <div class="ls-notch"></div>
-              <div class="ls-date" id="lsDate">12月19日 星期六</div>
-              <div class="ls-time" id="lsTime">09:41</div>
-            </div>
-            <div class="ls-bottom">
-              <div class="ls-icons">
-                <div class="ls-circle">🔦</div>
-                <div class="ls-circle">📷</div>
-              </div>
-              <div class="ls-bar"></div>
-            </div>
+            <div class="ls-top"><div class="ls-notch"></div><div class="ls-date" id="lsDate">12月19日 星期六</div><div class="ls-time" id="lsTime">09:41</div></div>
+            <div class="ls-bottom"><div class="ls-icons"><div class="ls-circle">🔦</div><div class="ls-circle">📷</div></div><div class="ls-bar"></div></div>
           </div>
         </div>
       </div>
-      <div class="stage-tip">
-        <span id="stageSizeLabel">输出分辨率：1080 × 2400 px</span>
-        <span>·</span>
-        <span id="stageHint">提示：导出的 PNG 不包含锁屏时间遮罩</span>
-      </div>
+      <div class="stage-tip"><span id="stageSizeLabel">输出分辨率：1080 × 2400 px</span><span>·</span><span>提示：导出的 PNG 不包含锁屏时间遮罩</span></div>
     </section>
   </main>
-
   <div class="toast" id="toast">已导出高清手机壁纸！</div>
   <script src="app.js"></script>
 </body>
